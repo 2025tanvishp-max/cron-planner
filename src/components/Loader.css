@@ -1,0 +1,804 @@
+@import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+.loader{
+  position:fixed;
+  inset:0;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+
+  z-index:9999;
+
+  background:
+    radial-gradient(circle at 25% 25%,rgba(196,183,132,.12),transparent 30%),
+    radial-gradient(circle at 80% 75%,rgba(112,126,95,.12),transparent 35%),
+    linear-gradient(
+      135deg,
+      #09110c 0%,
+      #111b14 35%,
+      #1b241c 100%
+    );
+}
+
+/* LEFT ORB */
+
+.loader::before{
+  content:"";
+
+  position:absolute;
+
+  width:700px;
+  height:700px;
+
+  top:-250px;
+  left:-250px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(196,183,132,.22),
+      transparent 70%
+    );
+
+  filter:blur(120px);
+
+  animation:orbOne 20s ease-in-out infinite;
+}
+
+/* RIGHT ORB */
+
+.loader::after{
+  content:"";
+
+  position:absolute;
+
+  width:800px;
+  height:800px;
+
+  right:-300px;
+  bottom:-300px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(112,126,95,.22),
+      transparent 70%
+    );
+
+  filter:blur(140px);
+
+  animation:orbTwo 24s ease-in-out infinite;
+}
+
+.loader-logo-wrap{
+  position:relative;
+  z-index:2;
+}
+
+.loader-logo-wrap::before{
+  content:"";
+
+  position:absolute;
+
+  inset:-45px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(212,196,138,.25),
+      transparent 70%
+    );
+
+  filter:blur(35px);
+
+  z-index:-1;
+}
+
+.loader-logo{
+  width:220px;
+
+  object-fit:contain;
+
+  margin-bottom:18px;
+
+  filter:
+    drop-shadow(0 0 15px rgba(212,196,138,.5))
+    drop-shadow(0 0 35px rgba(212,196,138,.3));
+
+  animation:logoFloat 4s ease-in-out infinite;
+}
+
+/* FORZA JUVE */
+
+.loader-text{
+  font-family:'Allura',cursive;
+  font-size:6rem;
+}
+
+.forza{
+  color:#ffffff;
+
+  text-shadow:
+    0 0 4px rgba(255,255,255,.9),
+    0 0 12px rgba(255,255,255,.7),
+    0 0 25px rgba(255,255,255,.45);
+}
+
+.juve{
+  background:
+    linear-gradient(
+      180deg,
+      #fff4bf 0%,
+      #d6bf73 50%,
+      #a98a3c 100%
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+    0 0 8px rgba(214,191,115,.4),
+    0 0 18px rgba(214,191,115,.3),
+    0 0 30px rgba(214,191,115,.2);
+}
+
+.loader-line{
+  width:150px;
+  height:1px;
+
+  margin-bottom:14px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #c4b784,
+      transparent
+    );
+
+  box-shadow:
+    0 0 15px rgba(196,183,132,.5);
+
+  z-index:2;
+}
+
+.loader-symbol{
+  color:#c4b784;
+
+  font-size:2.4rem;
+
+  margin-top:4px;
+
+  text-shadow:
+    0 0 12px rgba(196,183,132,.9),
+    0 0 25px rgba(196,183,132,.7),
+    0 0 45px rgba(196,183,132,.5);
+
+  animation:
+    symbolGlow 3s ease-in-out infinite;
+
+  z-index:2;
+}
+@keyframes symbolGlow{
+
+  0%,100%{
+    transform:scale(1);
+
+    opacity:1;
+  }
+
+  50%{
+    transform:scale(1.12);
+
+    opacity:.9;
+  }
+}
+
+.loader-est{
+  margin-top:12px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  letter-spacing:6px;
+
+  font-size:.85rem;
+
+  color:rgba(212,196,138,.8);
+
+  text-transform:uppercase;
+
+  z-index:2;
+}
+
+/* ANIMATIONS */
+
+@keyframes logoFloat{
+
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+@keyframes orbOne{
+
+  0%,100%{
+    transform:
+      translate(0,0)
+      scale(1);
+  }
+
+  50%{
+    transform:
+      translate(70px,40px)
+      scale(1.15);
+  }
+}
+
+@keyframes orbTwo{
+
+  0%,100%{
+    transform:
+      translate(0,0)
+      scale(1);
+  }
+
+  50%{
+    transform:
+      translate(-80px,-60px)
+      scale(1.2);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .loader-logo{
+    width:150px;
+  }
+
+  .loader-text{
+    font-size:2.8rem;
+  }
+
+  .loader-line{
+    width:110px;
+  }
+
+  .loader-est{
+    letter-spacing:3px;
+  }
+}
+/* ===========================
+   ENTRY BORDER
+=========================== */
+
+.loader-border{
+  position:absolute;
+  inset:20px;
+
+  border:1px solid rgba(212,196,138,.12);
+
+  pointer-events:none;
+
+  animation:
+    borderFade 2s ease forwards;
+}
+
+/* ===========================
+   LIGHT RAYS
+=========================== */
+
+.light-rays{
+  position:absolute;
+
+  width:700px;
+  height:700px;
+
+  top:50%;
+  left:50%;
+
+  transform:
+    translate(-50%,-55%);
+
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(212,196,138,.04) 15deg,
+      transparent 35deg,
+      rgba(212,196,138,.04) 50deg,
+      transparent 70deg,
+      rgba(212,196,138,.03) 95deg,
+      transparent 120deg,
+      rgba(212,196,138,.04) 145deg,
+      transparent 170deg,
+      rgba(212,196,138,.03) 200deg,
+      transparent 230deg,
+      rgba(212,196,138,.04) 260deg,
+      transparent 290deg,
+      rgba(212,196,138,.04) 330deg,
+      transparent 360deg
+    );
+
+  filter:blur(25px);
+
+  animation:
+    rayRotate 40s linear infinite;
+
+  z-index:1;
+}
+
+/* ===========================
+   GOLD RING
+=========================== */
+
+.gold-ring{
+  position:absolute;
+
+  width:320px;
+  height:320px;
+
+  border-radius:50%;
+
+  border:
+    1px solid rgba(212,196,138,.25);
+
+  top:50%;
+  left:50%;
+
+  transform:
+    translate(-50%,-50%);
+
+  animation:
+    ringRotate 25s linear infinite;
+
+  z-index:-1;
+}
+
+/* ===========================
+   DUST PARTICLES
+=========================== */
+
+.dust{
+  position:absolute;
+
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:#d4c48a;
+
+  opacity:.18;
+
+  filter:blur(1px);
+
+  animation:
+    dustFloat 14s ease-in-out infinite;
+}
+
+.dust-1{top:20%;left:15%;}
+.dust-2{top:35%;left:80%;}
+.dust-3{top:70%;left:20%;}
+.dust-4{top:75%;left:75%;}
+.dust-5{top:50%;left:50%;}
+
+/* ===========================
+   PRODUCT NAME
+=========================== */
+
+.loader-product{
+  margin-top:14px;
+
+  font-size:.75rem;
+
+  letter-spacing:8px;
+
+  color:rgba(212,196,138,.6);
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+}
+
+/* ===========================
+   SHIMMER LOADER
+=========================== */
+
+.progress-track{
+  width:160px;
+  height:2px;
+
+  margin-top:24px;
+
+  overflow:hidden;
+
+  background:
+    rgba(212,196,138,.12);
+
+  border-radius:999px;
+}
+
+.progress-shimmer{
+  width:40%;
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #d4c48a,
+      transparent
+    );
+
+  animation:
+    shimmer 1.8s linear infinite;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes ringRotate{
+
+  from{
+    transform:
+      translate(-50%,-50%)
+      rotate(0deg);
+  }
+
+  to{
+    transform:
+      translate(-50%,-50%)
+      rotate(360deg);
+  }
+}
+
+@keyframes rayRotate{
+
+  from{
+    transform:
+      translate(-50%,-55%)
+      rotate(0deg);
+  }
+
+  to{
+    transform:
+      translate(-50%,-55%)
+      rotate(360deg);
+  }
+}
+
+@keyframes dustFloat{
+
+  0%,100%{
+    transform:
+      translateY(0px);
+  }
+
+  50%{
+    transform:
+      translateY(-20px);
+  }
+}
+
+@keyframes shimmer{
+
+  from{
+    transform:
+      translateX(-200%);
+  }
+
+  to{
+    transform:
+      translateX(450%);
+  }
+}
+
+@keyframes borderFade{
+
+  from{
+    opacity:1;
+  }
+
+  to{
+    opacity:.4;
+  }
+}
+/* ===========================
+   VIGNETTE
+=========================== */
+
+.loader{
+  box-shadow:
+    inset 0 0 250px rgba(0,0,0,.45);
+}
+
+/* ===========================
+   CATHEDRAL PATTERN
+=========================== */
+
+.loader-pattern{
+  position:absolute;
+  inset:0;
+
+  background-image:
+    linear-gradient(
+      45deg,
+      rgba(212,196,138,.02) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      -45deg,
+      rgba(212,196,138,.02) 25%,
+      transparent 25%
+    );
+
+  background-size:
+    120px 120px;
+
+  opacity:.35;
+
+  pointer-events:none;
+
+  z-index:0;
+}
+
+/* ===========================
+   GOLD THREAD LINES
+=========================== */
+
+.gold-thread{
+  position:absolute;
+
+  width:320px;
+  height:120px;
+
+  border:1px solid rgba(212,196,138,.08);
+
+  border-radius:50%;
+
+  z-index:1;
+
+  animation:
+    threadFloat 12s ease-in-out infinite;
+}
+
+.thread-left{
+  left:22%;
+  top:52%;
+
+  transform:
+    rotate(-18deg);
+}
+
+.thread-right{
+  right:22%;
+  top:52%;
+
+  transform:
+    rotate(18deg);
+}
+
+/* ===========================
+   STAR TWINKLE
+=========================== */
+
+.loader-logo-wrap img{
+  position:relative;
+  z-index:3;
+}
+
+.star-left,
+.star-right{
+  position:absolute;
+
+  color:#e6d18b;
+
+  font-size:1.4rem;
+
+  text-shadow:
+    0 0 10px rgba(230,209,139,.9),
+    0 0 20px rgba(230,209,139,.5);
+
+  animation:
+    twinkle 4s ease-in-out infinite;
+}
+
+.star-left{
+  top:-25px;
+  left:40%;
+
+  animation-delay:0s;
+}
+
+.star-right{
+  top:-25px;
+  right:40%;
+
+  animation-delay:2s;
+}
+
+/* ===========================
+   PARTICLE TRAIL
+=========================== */
+
+.gold-particle{
+  position:absolute;
+
+  width:4px;
+  height:4px;
+
+  border-radius:50%;
+
+  background:#d4c48a;
+
+  opacity:.2;
+
+  filter:blur(.5px);
+
+  animation:
+    particleRise 8s linear infinite;
+}
+
+.p1{
+  left:49%;
+  top:58%;
+}
+
+.p2{
+  left:52%;
+  top:62%;
+
+  animation-delay:2s;
+}
+
+.p3{
+  left:48%;
+  top:66%;
+
+  animation-delay:4s;
+}
+
+/* ===========================
+   VENETIAN SPARKLE
+=========================== */
+
+.sparkle{
+  position:absolute;
+
+  top:40%;
+  left:55%;
+
+  color:#f2e3a4;
+
+  font-size:1.4rem;
+
+  opacity:0;
+
+  animation:
+    sparkleFlash 6s ease-in-out infinite;
+
+  text-shadow:
+    0 0 12px rgba(242,227,164,.8),
+    0 0 24px rgba(242,227,164,.5);
+}
+
+/* ===========================
+   LOADING STATUS
+=========================== */
+
+.loader-status{
+  margin-top:18px;
+
+  color:rgba(212,196,138,.75);
+
+  letter-spacing:4px;
+
+  font-size:.8rem;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  animation:
+    statusFade 2.8s ease-in-out infinite;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes twinkle{
+
+  0%,100%{
+    opacity:1;
+    transform:scale(1);
+  }
+
+  50%{
+    opacity:.55;
+    transform:scale(1.15);
+  }
+}
+
+@keyframes particleRise{
+
+  0%{
+    transform:
+      translateY(0);
+
+    opacity:0;
+  }
+
+  20%{
+    opacity:.25;
+  }
+
+  100%{
+    transform:
+      translateY(-140px);
+
+    opacity:0;
+  }
+}
+
+@keyframes sparkleFlash{
+
+  0%,80%,100%{
+    opacity:0;
+    transform:scale(0);
+  }
+
+  85%{
+    opacity:1;
+    transform:scale(1.3);
+  }
+
+  90%{
+    opacity:.6;
+    transform:scale(.8);
+  }
+}
+
+@keyframes threadFloat{
+
+  0%,100%{
+    transform:
+      rotate(18deg)
+      translateY(0);
+  }
+
+  50%{
+    transform:
+      rotate(18deg)
+      translateY(-10px);
+  }
+}
+
+@keyframes statusFade{
+
+  0%,100%{
+    opacity:.5;
+  }
+
+  50%{
+    opacity:1;
+  }
+}
